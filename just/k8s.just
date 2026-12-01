@@ -46,11 +46,14 @@ check-helm:
         exit 1
     fi
 
-k8s-install-vault:
+helm-install-vault:
     helm install vault hashicorp/vault --set='server.dev.enabled=true' --set='ui.enabled=true' --set='ui.serviceType=LoadBalancer' --namespace vault
 
-k8s-apply: check-helm
+k8s-apply:
     kubectl apply -f ./k8s/ -R
+
+helm-apply: check-helm
+    kubectl apply -f ./helm/ -R
 
 # Stop the cluster
 stop-cluster:

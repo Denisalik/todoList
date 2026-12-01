@@ -51,52 +51,6 @@ just
 | Loki            | http://localhost:3100/metrics    | -----------------------     | http://loki:3100/metrics       | ------------    |
 ### Host URL works only if you change "expose" to "ports" in the docker-compose.yml file:
 expose: ["\<port\>"] --> ports: ["\<port\>:\<port\>"]
-
-## Vault configuration
-```shell
-#check if helm is installed and vault repos are added
-just check-helm
-
-#create vault namespace
-kubectl apply -f ./k8s/vault/
-
-#install vault in cluster
-just k8s-install-vault
-
-#connect to vault pod
-just enter-vault
-
-#create policy for reading secrets
-cat <<EOF > /home/vault/read-policy.hcl
-path "secret/data/*" {
-  capabilities = ["read"]
-}
-EOF
-vault policy write read-policy /home/vault/read-policy.hcl
-#create k8s auth for vault to communicate with k8s
-vault auth enable kubernetes
-vault write auth/kubernetes/config \
-   token_reviewer_jwt="$(cat /var/run/secrets/kubernetes.io/serviceaccount/token)" \
-   kubernetes_host=https://${KUBERNETES_PORT_443_TCP_ADDR}:443 \
-   kubernetes_ca_cert=@/var/run/secrets/kubernetes.io/serviceaccount/ca.crt
-#create roles for above policy to vault account with namespace
-vault write auth/kubernetes/role/main-role \
-   bound_service_account_names=main-service-account \
-   bound_service_account_namespaces=main \
-   policies=read-policy \
-   ttl=1h
-vault write auth/kubernetes/role/obs-role \
-   bound_service_account_names=obs-service-account \
-   bound_service_account_namespaces=obs \
-   policies=read-policy \
-   ttl=1h
-#now you can add secrets:
-vault kv put secret/postgres POSTGRES_PASSWORD=POSTGRES_PASSWORD POSTGRES_USER=POSTGRES_USER
-vault kv put secret/ai AI_API_KEY=<token>
-vault kv put secret/ai AI_BASE_URL=<url>
-vault kv put secret/ai AI_MODEL=<model>
-vault kv put secret/grafana GF_SECURITY_ADMIN_USER=admin GF_SECURITY_ADMIN_PASSWORD=grafana
-```
 ## Open-API code generation
 ```shell
 #Run your services
@@ -104,3 +58,5 @@ just start
 #curl openapi.json and generate code using docker run orval
 just generate
 ```
+# TODO
+- Finish helm k8s configuration

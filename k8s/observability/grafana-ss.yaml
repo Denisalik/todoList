@@ -13,32 +13,24 @@ spec:
       app: grafana
   template:
     metadata:
-      annotations:
-        vault.hashicorp.com/agent-inject: "true"
-        vault.hashicorp.com/agent-inject-status: "update"
-        vault.hashicorp.com/agent-inject-secret-grafana.sh: "secret/data/grafana"
-        vault.hashicorp.com/agent-inject-template-grafana.sh: |
-          {{- with secret "secret/data/grafana" -}}
-          export GF_SECURITY_ADMIN_USER={{ .Data.data.GF_SECURITY_ADMIN_USER }}
-          export GF_SECURITY_ADMIN_PASSWORD={{ .Data.data.GF_SECURITY_ADMIN_PASSWORD }}
-          {{- end }}
-        vault.hashicorp.com/role: "obs-role"
       labels:
         app: grafana
     spec:
-      serviceAccountName: obs-service-account
       containers:
         - name: grafana
           image: grafana/grafana:13.2.3
           imagePullPolicy: IfNotPresent
-          command: ["/bin/sh", "-c"]
-          args:
-            - |
-              set -a
-              [ -f /vault/secrets/grafana.sh ] && . /vault/secrets/grafana.sh
-              set +a
-              exec /run.sh
           env:
+            - name: GF_SECURITY_ADMIN_USER
+              valueFrom:
+                secretKeyRef:
+                  name: grafana-secret
+                  key: GF_SECURITY_ADMIN_USER
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: grafana-secret
+                  key: GF_SECURITY_ADMIN_PASSWORD
             - name: GF_USERS_ALLOW_SIGN_UP
               value: "false"
             - name: GF_SERVER_SERVE_FROM_SUB_PATH

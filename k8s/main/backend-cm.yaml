@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-cm
+  namespace: main
+data:
+  AI_BASE_URL: "https://openrouter.ai/api"
+  AI_MODEL: "openrouter/free"
+  DB_URL: "jdbc:postgresql://sql-service:5432/to_do"
+  LOKI_URL: "http://loki-service:3100/loki/api/v1/push"
