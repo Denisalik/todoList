@@ -1,16 +1,14 @@
 # To Do List Application With JWT Authorization
-
+Add env variables(AI_API_KEY), generate open api ts files and create rsa certificates, [instructions below](#preparations):
 ## Quick Start
 ```sh
 just start
 ```
 ### Docker
 ```sh
-just create-rsa
 just docker-build
 just docker-up
 #or if you don't have just
-sh just/rsa.sh
 docker compose build
 docker compose up
 ```
@@ -21,6 +19,8 @@ just create-cluster
 #apply all k8s files
 just k8s-apply
 ```
+### Helm
+TODO
 ### Raw
 ```shell
 #install node and java using version managers or any package managers
@@ -51,12 +51,36 @@ just
 | Loki            | http://localhost:3100/metrics    | -----------------------     | http://loki:3100/metrics       | ------------    |
 ### Host URL works only if you change "expose" to "ports" in the docker-compose.yml file:
 expose: ["\<port\>"] --> ports: ["\<port\>:\<port\>"]
-## Open-API code generation
+## Preparations
+### RSA certificate
 ```shell
-#Run your services
+just create-rsa
+#or if you don't have just
+sh just/rsa.sh
+```
+### Environment variables
+if you are using docker(for example - `just start`):
+#### Docker
+```shell
+cp .env.example .env
+#and change env variables in .env
+```
+#### k8s
+Change env variable(AI_API_KEY) in `k8s/main/backend-secret.yaml`
+### Open-API code generation
+```shell
+#Below you might need tweak something in docker-compose.yaml
+#or just/generate.just openapi_url variable
+
+#Run your services(you need everything except frontend)
 just start
+#or use docker-compose-main.yaml with backend build change
+#target: prod -> prod-without-loki and uncomment 'ports: - 8080:8080'
+#docker compose -f docker-compose-main.yaml build
+#docker compose -f docker-compose-main.yaml up
+
 #curl openapi.json and generate code using docker run orval
 just generate
 ```
-# TODO
+## TODO
 - Finish helm k8s configuration

@@ -10,8 +10,8 @@ spring:
     name: todoList
   datasource:
     url: ${DB_URL}
-    username: ${PG_USER}
-    password: ${PG_PASSWORD}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate

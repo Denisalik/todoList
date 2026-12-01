@@ -22,6 +22,8 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5432
+          env:
+            - name:
           volumeMounts:
             - name: data
               mountPath: /var/lib/postgresql

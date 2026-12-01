@@ -22,6 +22,21 @@ spec:
           ports:
             - containerPort: 8080
           env:
+            - name: PG_USER
+              valueFrom:
+                secretKeyRef:
+                  name: backend-secret
+                  key: POSTGRES_USER
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: backend-secret
+                  key: POSTGRES_PASSWORD
+            - name: AI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: backend-secret
+                  key: AI_API_KEY
             - name: AI_BASE_URL
               valueFrom:
                 configMapKeyRef:
