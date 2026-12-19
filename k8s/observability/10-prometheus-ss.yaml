@@ -38,13 +38,13 @@ spec:
               mountPath: /prometheus
           readinessProbe:
             httpGet:
-              path: /-/ready
+              path: /prometheus/-/ready
               port: 9090
             initialDelaySeconds: 10
             periodSeconds: 10
           livenessProbe:
             httpGet:
-              path: /-/healthy
+              path: /prometheus/-/healthy
               port: 9090
             initialDelaySeconds: 30
             periodSeconds: 15

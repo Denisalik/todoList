@@ -22,12 +22,12 @@ spec:
           ports:
             - containerPort: 8080
           env:
-            - name: PG_USER
+            - name: POSTGRES_USER
               valueFrom:
                 secretKeyRef:
                   name: backend-secret
                   key: POSTGRES_USER
-            - name: PG_PASSWORD
+            - name: POSTGRES_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: backend-secret

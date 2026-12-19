@@ -18,9 +18,21 @@ just create-cluster
 #check vault configuration if you are using cluster first time.
 #apply all k8s files
 just k8s-apply
+# in 2 terminals
+#port forwarding to backend port to 8080
+just k8s-forward-traffic-backend
+#check localhost:8080
+
+#port forwarding to frontend port to 3000
+just k8s-forward-traffic-frontend
+#check localhost:3000
+
+#port forwarding to grafana port to any port(for example: 3001)
+just k8s-forward-traffic-grafana 3001
+#check localhost:3001/grafana
+# check if 3001 port is blocked
+lsof -i :3001
 ```
-### Helm
-TODO
 ### Raw
 ```shell
 #install node and java using version managers or any package managers
@@ -66,7 +78,7 @@ cp .env.example .env
 #and change env variables in .env
 ```
 #### k8s
-Change env variable(AI_API_KEY) in `k8s/main/backend-secret.yaml`
+Change env variable(AI_API_KEY) in `k8s/main/03-backend-secret.yaml`
 ### Open-API code generation
 ```shell
 #Below you might need tweak something in docker-compose.yaml
@@ -82,5 +94,3 @@ just start
 #curl openapi.json and generate code using docker run orval
 just generate
 ```
-## TODO
-- Finish helm k8s configuration

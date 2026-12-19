@@ -10,7 +10,7 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm run build
 
-FROM nginx:1.31.5-alpine as docker-production
+FROM nginx:1.31.5-alpine AS docker-production
 #it uses config which includes prometheus, grafana, loki + backend + frontend
 
 RUN rm -rf /usr/share/nginx/html/*
@@ -20,7 +20,7 @@ COPY docker-nginx.conf /etc/nginx/nginx.conf
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
 
-FROM nginx:1.31.5-alpine as k8s-production
+FROM nginx:1.31.5-alpine AS k8s-production
 #it uses config which includes only frontend
 
 RUN rm -rf /usr/share/nginx/html/*

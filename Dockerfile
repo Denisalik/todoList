@@ -14,7 +14,7 @@ WORKDIR /app
 COPY src/main ./src/main
 RUN --mount=type=cache,target=/root/.m2 mvn -B -q clean package -DskipTests
 
-FROM eclipse-temurin:25.0.4_7-jdk-jammy as prod
+FROM eclipse-temurin:25.0.4_7-jdk-jammy AS prod
 WORKDIR /app
 
 RUN groupadd -r app && useradd -r -g app app
@@ -31,7 +31,7 @@ COPY src/main ./src/main
 RUN rm /app/src/main/resources/logback-spring.xml
 RUN --mount=type=cache,target=/root/.m2 mvn -B -q clean package -DskipTests
 
-FROM eclipse-temurin:25.0.4_7-jdk-jammy as prod-without-loki
+FROM eclipse-temurin:25.0.4_7-jdk-jammy AS prod-without-loki
 WORKDIR /app
 
 RUN groupadd -r app && useradd -r -g app app
